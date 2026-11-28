@@ -661,7 +661,7 @@ function seedChat(){
   var out = {};
   for (var i = 0; i < rows.length; i++) {
     var id = 'seed-chat-' + i;
-    out[id] = { id: id, by: rows[i][0], text: rows[i][1], ts: t + i * 90000, reactions: {} };
+    out[id] = { id: id, by: rows[i][0], text: rows[i][1], ts: t + i * 90000, created: t + i * 90000, reactions: {} };
   }
   return out;
 }
@@ -995,7 +995,8 @@ function applyPatch(sec, id, value, remote){
 /* ---------- writes ---------- */
 function putChat(text){
   var id = uid('m');
-  var msg = { id: id, by: myName(), text: String(text).slice(0, 400), ts: Date.now(), reactions: {} };
+  var now = Date.now();
+  var msg = { id: id, by: myName(), text: String(text).slice(0, 400), ts: now, created: now, reactions: {} };
   S.chat[id] = msg;
   Net.publish('chat', id, msg);
   onStateChanged('chat');
@@ -1912,7 +1913,7 @@ function chatList(){
     if (!m) continue;
     out.push(m);
   }
-  out.sort(function(a, b){ return (a.ts || 0) - (b.ts || 0); });
+  out.sort(function(a, b){ return ((a.created || a.ts) || 0) - ((b.created || b.ts) || 0); });
   if (out.length > 200) out = out.slice(out.length - 200);
   return out;
 }
@@ -2283,7 +2284,8 @@ function scheduleReply(text){
 }
 function postAs(charId, text){
   var id = uid('m');
-  var msg = { id: id, by: charName(charId), text: text, ts: Date.now(), reactions: {} };
+  var now = Date.now();
+  var msg = { id: id, by: charName(charId), text: text, ts: now, created: now, reactions: {} };
   S.chat[id] = msg;
   Net.publish('chat', id, msg);
   onStateChanged('chat');
