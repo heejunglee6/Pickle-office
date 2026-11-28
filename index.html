@@ -2582,6 +2582,12 @@ function boot(){
     if (VIEW === 'map') renderMapPanel(); else { renderRoomPeople(); }
   }, 5000);
 
+  window.addEventListener('hashchange', function(){
+    var id = (location.hash || '').replace('#', '');
+    if (!id) { if (VIEW !== 'map') switchView('map'); return; }
+    if (roomExists(id) && (VIEW !== 'room' || CURRENT_ROOM !== id)) switchView('room', id);
+  });
+
   window.addEventListener('beforeunload', function(){
     /* keep the last known character state */
     if (isHost()) publishAllChars();
