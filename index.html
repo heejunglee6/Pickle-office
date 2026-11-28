@@ -2555,7 +2555,11 @@ function boot(){
     var changed = false;
     for (var id in S.presence) {
       var p = S.presence[id];
-      if (!p || now - (p.ts || 0) > 120000) { delete S.presence[id]; changed = true; }
+      if (!p || now - (p.ts || 0) > 120000) {
+        delete S.presence[id];
+        changed = true;
+        if (Net.mode === 'firebase' && id !== Net.clientId) { Net.publish('presence', id, null); }
+      }
     }
     if (changed) scheduleRender();
   }, 20000);

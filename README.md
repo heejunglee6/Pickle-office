@@ -30,4 +30,9 @@
 - PC·모바일 반응형, 주소에 `#center` `#press` `#news` `#meeting` `#lounge`를 붙이면 그 방으로 바로 들어갑니다.
 - 내담자 이름·연락처·상담 기록 같은 민감한 자료는 넣지 않았습니다.
 
+## 배포 메모
+
+- 사이트는 **`gh-pages` 브랜치**에서 제공됩니다 (`https://heejunglee6.github.io/Pickle-office/`).
+- 소스는 `main` 브랜치에 있습니다. 고칠 때는 `main`에 커밋한 뒤 `git push origin main:gh-pages`도 함께 실행하면 사이트에 반영됩니다.
+
 MIT 라이선스로 자유롭게 쓰셔도 됩니다.
