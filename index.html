@@ -1287,10 +1287,10 @@ function drawRoomFurniture(g, rm, detail){
   } else if (rm.id === 'meeting') {
     drawWhiteboard(g, x + 10, y + 12, 34, 16);
     drawWindow(g, x + 118, y + 12, 22, 12);
-    drawMeetingTable(g, x + 38, y + 34, 76, 22);
+    drawMeetingTable(g, x + 36, y + 30, 82, 22);
     var i;
-    for (i = 0; i < 3; i++) { drawChair(g, x + 44 + i * 24, y + 26); }
-    for (i = 0; i < 3; i++) { drawChair(g, x + 44 + i * 24, y + 58); }
+    for (i = 0; i < 3; i++) { drawChair(g, x + 46 + i * 26, y + 22); }
+    for (i = 0; i < 3; i++) { drawChair(g, x + 46 + i * 26, y + 54); }
     drawPlant(g, x + 128, y + 54);
     drawWaterCooler(g, x + 8, y + 52);
     if (detail) {
