@@ -2527,12 +2527,12 @@ function boot(){
 
   initSims();
   initTabs();
-  switchView('map');
-  /* deep link: ?room=meeting or #meeting */
+  /* deep link: ?room=meeting or #meeting (read before the first switchView rewrites the url) */
   var deep = '';
   var mq = /[?&]room=([a-zA-Z]+)/.exec(location.search || '');
   if (mq) deep = mq[1];
   else if (location.hash) deep = location.hash.replace('#', '');
+  switchView('map');
   if (deep && roomExists(deep)) switchView('room', deep);
   updateConnBadge();
   $('#dbUrl').value = CFG.url || '';
